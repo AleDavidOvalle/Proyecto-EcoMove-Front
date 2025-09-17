@@ -1,0 +1,13 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 220px;
+}
+
+.main-content {
+  padding: 16px;
+  background: #f9f9f9; /* gris clarito de fondo */
+  min-height: calc(100vh - 64px); /* ajusta debajo del header */
+}

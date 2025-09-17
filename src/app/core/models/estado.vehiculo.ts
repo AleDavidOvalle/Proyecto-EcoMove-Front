@@ -1,0 +1,6 @@
+export enum EstadoTransporte {
+  DISPONIBLE = 'DISPONIBLE',
+  EN_USO = 'EN_USO',
+  MANTENIMIENTO = 'MANTENIMIENTO',
+  FUERA_SERVICIO = 'FUERA_SERVICIO'
+}

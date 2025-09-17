@@ -1,0 +1,39 @@
+<div class="estaciones-grid">
+  <div *ngFor="let estacion of estaciones" class="estacion-card">
+    <h2>{{ estacion.nombre }}</h2>
+    <p><strong>Dirección:</strong> {{ estacion.ubicacion.direccion }}</p>
+    <p><strong>Capacidad:</strong> {{ estacion.capacidadTotal }}</p>
+    <p><strong>Vehículos disponibles:</strong> {{ estacion.transportesDisponibles.length }}</p>
+    <p><strong>Espacios libres:</strong> {{ consultarDisponibilidad(estacion.id) }}</p>
+
+    <button (click)="agregarVehiculo(estacion.id)">➕ Agregar vehículo</button>
+
+    <h3>Vehículos</h3>
+    <ul>
+      <li *ngFor="let v of estacion.transportesDisponibles">
+        <strong>{{ v.tipo }}</strong> - {{ v.marca }} {{ v.modelo }} ({{ v.year }})
+        / <em>Estado: {{ v.estado }}</em>
+
+        <button (click)="removerVehiculo(estacion.id, v.id)">❌</button>
+
+        <div [ngSwitch]="v.tipo">
+          <span *ngSwitchCase="TipoVehiculo.BICICLETA">
+            Rueda: {{ v.atributos['tamanoRueda'] }}"
+          </span>
+
+          <span *ngSwitchCase="TipoVehiculo.CARRO">
+            Motor: {{ v.atributos['tipo'] }} | Peso: {{ v.atributos['pesoKg'] }}kg
+          </span>
+
+          <span *ngSwitchCase="TipoVehiculo.MOTO">
+            Autonomía: {{ v.atributos['autonomiaKm'] }} km
+          </span>
+
+          <span *ngSwitchDefault>
+            Sin detalles adicionales
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

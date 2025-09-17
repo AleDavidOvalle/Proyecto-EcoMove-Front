@@ -1,0 +1,16 @@
+/* Quita el sombreado al seleccionar */
+.mat-mdc-list-item.mdc-list-item--activated,
+.mat-mdc-list-item.mdc-list-item--selected {
+  background-color: transparent !important;
+}
+
+/* Opcional: darle un hover suave */
+a.mat-mdc-list-item:hover {
+  background-color: rgba(0, 0, 0, 0.04); /* apenas un grisito */
+  border-radius: 5px;
+}
+
+/* Emoji y texto alineados */
+a.mat-mdc-list-item span {
+  margin-left: 8px;
+}

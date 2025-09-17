@@ -3,6 +3,14 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "moduleResolution": "node",
+    "baseUrl": "src",
+    "paths": {
+      "@models/*": ["app/core/models/*"],
+      "@services/*": ["app/services/*"],
+      "@guards/*": ["app/core/guards/*"],
+      "@features/*": ["app/features/*"]
+    },
     "outDir": "./out-tsc/spec",
     "types": [
       "jasmine"

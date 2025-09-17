@@ -1,0 +1,15 @@
+<mat-sidenav-container class="sidenav-container">
+  <!-- Sidebar en modo overlay -->
+  <mat-sidenav #drawer mode="over" class="sidenav">
+    <app-sidebar></app-sidebar>
+  </mat-sidenav>
+
+  <!-- Contenido principal -->
+  <mat-sidenav-content>
+    <app-header (menuToggle)="drawer.toggle()"></app-header>
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
